@@ -4,7 +4,7 @@
 #include <vector>
 using namespace std;
 
-// ===================== CLASS Flight =====================
+
 class Flight {
 protected:
     string flightNo;
@@ -20,7 +20,7 @@ public:
     // Destructor
     ~Flight() {}
 
-    // Getter for flight number
+  // Getter for flight number
     string getFlightNo() const { return flightNo; }
 
     // Display flight details
@@ -37,7 +37,7 @@ public:
     }
 };
 
-// ===================== CLASS InternationalFlight (Inheritance + Polymorphism) =====================
+//  CLASS InternationalFlight (Inheritance + Polymorphism) 
 class InternationalFlight : public Flight {
     float tax;
 
@@ -56,7 +56,7 @@ public:
     }
 };
 
-// ===================== CLASS Passenger =====================
+//  CLASS Passenger
 class Passenger {
     string name;
     int age;
@@ -68,7 +68,7 @@ public:
     }
 };
 
-// ===================== CLASS Booking (Operator Overloading + Static Members) =====================
+// CLASS Booking (Operator Overloading + Static Members) 
 class Booking {
     const Flight* flight;
     Passenger* passenger;
@@ -105,7 +105,7 @@ public:
 
 int Booking::bookingCount = 0;
 
-// ===================== CLASS BookingSystem (Exception, File, Dynamic Memory) =====================
+//  CLASS BookingSystem (Exception, File, Dynamic Memory)
 class BookingSystem {
     vector<Flight*> flights;
 
@@ -139,7 +139,7 @@ public:
 
             Flight* selected = nullptr;
             for (auto f : flights) {
-                if (f->getFlightNo() == fno) { // ✅ FIXED: use getter instead of protected access
+                if (f->getFlightNo() == fno) { 
                     selected = f;
                     break;
                 }
@@ -176,13 +176,13 @@ public:
     }
 };
 
-// ===================== TEMPLATE FUNCTION =====================
+//  TEMPLATE FUNCTION 
 template <class T>
 T addValue(T a, T b) {
     return a + b;
 }
 
-// ===================== MAIN FUNCTION =====================
+//  MAIN FUNCTION 
 int main() {
     BookingSystem system;
 
@@ -199,3 +199,4 @@ int main() {
 
     return 0;
 }
+
