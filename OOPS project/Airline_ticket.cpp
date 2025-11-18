@@ -13,17 +13,15 @@ protected:
     float price;
 
 public:
-    // Constructor
+    
     Flight(string fno = "", string dest = "", int s = 0, float p = 0.0f)
         : flightNo(fno), destination(dest), seats(s), price(p) {}
 
-    // Destructor
     ~Flight() {}
 
   // Getter for flight number
     string getFlightNo() const { return flightNo; }
 
-    // Display flight details
     virtual void display() const {
         cout << "\nFlight No: " << flightNo
              << "\nDestination: " << destination
@@ -31,7 +29,7 @@ public:
              << "\nPrice: " << price << "\n";
     }
 
-    // Virtual function for polymorphism
+    // Virtual function
     virtual float calculateFare(int qty) const {
         return qty * price;
     }
@@ -56,7 +54,6 @@ public:
     }
 };
 
-//  CLASS Passenger
 class Passenger {
     string name;
     int age;
@@ -68,7 +65,6 @@ public:
     }
 };
 
-// CLASS Booking (Operator Overloading + Static Members) 
 class Booking {
     const Flight* flight;
     Passenger* passenger;
@@ -105,7 +101,6 @@ public:
 
 int Booking::bookingCount = 0;
 
-//  CLASS BookingSystem (Exception, File, Dynamic Memory)
 class BookingSystem {
     vector<Flight*> flights;
 
@@ -176,13 +171,10 @@ public:
     }
 };
 
-//  TEMPLATE FUNCTION 
 template <class T>
 T addValue(T a, T b) {
     return a + b;
 }
-
-//  MAIN FUNCTION 
 int main() {
     BookingSystem system;
 
@@ -199,4 +191,5 @@ int main() {
 
     return 0;
 }
+
 
